@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Plan Manager - Developer Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-gray-50 flex h-screen overflow-hidden">
+
+    <aside id="sidebar" class="w-80 bg-white border-r border-gray-200 flex flex-col transition-all duration-300 overflow-hidden">
+        <div class="p-4 border-b border-gray-200">
+            <h1 class="text-xl font-bold text-indigo-600 flex items-center">
+                <i data-lucide="layout-list" class="w-5 h-5 mr-2"></i>AI Planner Dev
+            </h1>
+        </div>
+
+        <div class="p-4 space-y-4 overflow-y-auto flex-grow">
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Plans</h2>
+            <ul id="plan-list" class="space-y-2">
+                </ul>
+
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mt-6">Settings</h2>
+            <button id="settings-toggle-btn" class="w-full text-left p-2 text-sm text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 transition">
+                <i data-lucide="settings" class="w-4 h-4 inline-block mr-2"></i> API Config
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-grow flex flex-col bg-gray-100 overflow-hidden">
+        
+        <div id="settings-modal" class="absolute inset-0 bg-black bg-opacity-50 z-20 hidden items-center justify-center">
+            <div class="bg-white p-6 rounded-xl shadow-2xl w-full max-w-lg">
+                <h2 class="text-2xl font-bold mb-4">API Configuration</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="api-key" class="block text-sm font-medium text-gray-700">OpenAI/LLM API Key</label>
+                        <input type="password" id="api-key" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="sk-..." value="">
+                    </div>
+                    <div>
+                        <label for="model-select" class="block text-sm font-medium text-gray-700">AI Model</label>
+                        <select id="model-select" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="gpt-4o-mini">gpt-4o-mini (Default/Fast)</option>
+                            <option value="gpt-4o">gpt-4o (Advanced/Creative)</option>
+                            <option value="mock">MOCK_PLAN_RESPONSE (Local Testing)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button id="close-settings-btn" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-lg hover:bg-gray-300">Close</button>
+                    <button id="save-settings-btn" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-row flex-grow overflow-hidden">
+            <section class="w-1/3 p-4 flex flex-col border-r border-gray-200 bg-white">
+                <div class="flex-grow overflow-y-auto space-y-4 pb-4" id="chat-messages">
+                    <div class="flex justify-start mt-4">
+                        <div class="chat-message ai-message shadow bg-indigo-100 text-indigo-800 border-bottom-left-radius-4px">
+                            Hi! I'm your **AI Planner**. Tell me your goal, like: "Learn React in 3 weeks" or "Organize my week."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 border-t pt-4">
+                    <div id="plan-feedback-box" class="p-3 bg-yellow-50 border border-yellow-300 rounded-lg mb-2 hidden">
+                        <p class="text-sm font-medium text-yellow-800">
+                            <i data-lucide="edit-3" class="w-4 h-4 inline-block mr-1"></i> **Plan ID: <span id="feedback-plan-id"></span>**
+                            <span class="font-normal text-yellow-700 block mt-1">Ready to update this plan. Enter feedback below.</span>
+                        </p>
+                    </div>
+                    <textarea id="user-input" rows="3" class="w-full p-3 border border-gray-300 rounded-xl resize-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter your goal or feedback..."></textarea>
+                    <div class="flex justify-between items-center mt-2">
+                        <button id="generate-plan-btn" class="px-4 py-2 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition flex items-center">
+                            <i data-lucide="send" class="w-4 h-4 mr-2"></i> Generate Plan
+                        </button>
+                        <button id="update-plan-btn" class="px-4 py-2 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 transition flex items-center hidden">
+                            <i data-lucide="refresh-cw" class="w-4 h-4 mr-2"></i> Update Plan
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="w-2/3 p-6 flex flex-col overflow-y-auto">
+                <div id="plan-viewer" class="space-y-6">
+                    <h2 id="plan-title" class="text-3xl font-extrabold text-gray-900 border-b pb-2 mb-4">No Plan Loaded</h2>
+                    <p id="plan-summary" class="text-gray-500 italic">Select a plan from the left or generate a new one.</p>
+                    
+                    <div id="task-list-container" class="space-y-8">
+                        </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

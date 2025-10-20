@@ -1,0 +1,60 @@
+/* Custom CSS for the AI Plan Manager UI */
+
+/* Custom Scrollbar for better UX */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5); /* gray-400 with opacity */
+    border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(243, 244, 246, 0.5); /* gray-100 with opacity */
+}
+
+/* ------------------------------------------- */
+/* Circular Progress Ring (Recurrent Tasks UI) */
+/* ------------------------------------------- */
+.circular-progress-ring {
+    /* Base size for the SVG container */
+    width: 60px;
+    height: 60px;
+    transform: rotate(-90deg); /* Start the circle at the top */
+}
+
+.circular-progress-ring .ring-track {
+    stroke: #e5e7eb; /* gray-200 */
+    fill: none;
+    stroke-width: 6;
+}
+
+.circular-progress-ring .ring-progress {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    /* CSS transition for smooth progress change */
+    transition: stroke-dashoffset 0.5s ease-in-out; 
+}
+
+/* Common chat bubble styles */
+.chat-message {
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 70%;
+    word-wrap: break-word;
+}
+
+/* User message styles */
+.user-message {
+    background-color: #3b82f6; /* blue-500 */
+    color: white;
+    border-bottom-right-radius: 4px; 
+}
+
+/* AI message styles */
+.ai-message {
+    background-color: #f3f4f6; /* gray-100 */
+    color: #1f2937; /* gray-800 */
+    border-bottom-left-radius: 4px;
+}
